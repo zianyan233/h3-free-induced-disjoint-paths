@@ -15,5 +15,6 @@
   "tex": "paper/main.tex",
   "abstract": "We prove NP-completeness for each fixed k≥2 for Induced Disjoint Paths when H₃ is forbidden as an ordinary subgraph. The construction has maximum degree five and uses degree-one terminals. For k=1 the problem is ordinary connectivity.",
   "verification": "Seven Lean 4.33.1 modules check the gadget reasoning and local reductions. The manuscript gives the global complexity argument; independent exact checks cover the finite gadget conditions.",
-  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not peer review."
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not peer review.",
+  "doi": "10.5281/zenodo.25132534"
 }

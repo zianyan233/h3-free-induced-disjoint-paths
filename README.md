@@ -1,5 +1,7 @@
 # Two induced disjoint paths without an H₃ subgraph
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25132534.svg)](https://doi.org/10.5281/zenodo.25132534)
+
 **Yuanhongde Wang · 12 December 2026 · Research preprint**
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [中文说明](paper/proof.zh-CN.md) · [Formalization](lean) · [Verification log](verification/clean.log)
