@@ -1,0 +1,376 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb,iftex}
+\ifPDFTeX
+ \usepackage[T1]{fontenc}
+ \usepackage[utf8]{inputenc}
+\else
+ \usepackage{unicode-math}
+ \defaultfontfeatures{Scale=MatchLowercase}
+ \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=0.99in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{23,48,80}
+\definecolor{teal}{RGB}{0,105,110}
+\definecolor{redd}{RGB}{167,45,39}
+\definecolor{bluu}{RGB}{28,87,157}
+\definecolor{mist}{RGB}{239,245,247}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+ pdfauthor={Yuanhongde Wang},
+ pdftitle={Two induced disjoint paths without an H3 subgraph}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\nobreak\hfill$\square$\par}
+\newcommand{\red}{\textcolor{redd}{\mathrm{R}}}
+\newcommand{\blu}{\textcolor{bluu}{\mathrm{B}}}
+\newcommand{\act}{\mathsf{A}}
+\newcommand{\ina}{\mathsf{I}}
+\newcommand{\capgate}{G_1^{*}}
+\newcommand{\head}[1]{\par\smallskip\noindent{\color{navy}\bfseries #1}\enspace}
+\newcommand{\strip}[1]{\par\noindent{\color{teal}\sffamily\small\bfseries #1}\par\smallskip}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.10}
+\raggedbottom
+\begin{document}
+\strip{DAGSTUHL SEMINAR 25041 \quad / \quad QUESTION 4.7}
+\vspace{1em}
+{\noindent\color{navy}\LARGE\bfseries Two induced disjoint paths\\[3pt]
+without an $H_3$ subgraph\par}
+\vspace{.65em}
+\noindent\href{https://orcid.org/0009-0002-0915-1481}{Yuanhongde Wang}
+\qquad 12 December 2026\quad\textit{Preprint}\par
+\vspace{.8em}
+\begin{abstract}
+For every fixed $k\ge2$ we prove NP-completeness of $k$-Induced Disjoint
+Paths on graphs excluding $H_3$ as an ordinary subgraph. In fact the two-pair
+construction has no simple three-edge path between vertices of degree at
+least three. Its short edges form disjoint stars. Three longitudinal tracks
+carry only two paths: the first two tracks are the two arms of a single path.
+A repeated four-gate block forces consistent choices; deleting one spoke at
+the end of each variable prevents the two arms from meeting prematurely.
+\end{abstract}
+
+\section{The missing length}
+
+Take two disjoint copies of $P_3$ and join their central vertices by a path
+of $i$ edges with fresh internal vertices. Denote the resulting graph by
+$H_i$. Forbidden means \emph{ordinary subgraph}: extra edges on the image
+do not matter. An instance consists of a finite simple undirected graph and
+$k$ disjoint pairs of distinct terminals. The paths joining the prescribed
+pairs must be vertex-disjoint, and no edge may join two different paths.
+Shortening each within its vertex set makes it chordless as well.
+
+Lozin et al.~\cite[\S6 and Open Problem 2]{isaac} give the polynomial
+cases $i=1,2$ and NP-completeness for $i\ge4$ when $k\ge2$ is fixed.
+Martin, Paulusma, Siggers and Smith pose the remaining case in
+Dagstuhl Seminar 25041~\cite[\S4.7, p.~118]{dag}.
+For one pair ordinary connectivity suffices.
+
+Merely stretching the dashed edges of the earlier literal gadget
+\cite[full version, Fig.~9]{isaac} would leave an $H_3$: use the spine
+$\alpha^{1-},\alpha,\alpha^{1+},\beta^{1-}$, with extra leaves
+$\beta^{1+}$ and the next rail vertex at one end, and $\beta$ and the
+next rail vertex at the other. Extra edges do not save the gadget.
+
+\begin{theorem}\label{main}
+For every fixed $k\ge2$ the problem is NP-complete on $H_3$-subgraph-free
+graphs. Hardness holds with maximum degree at most five, terminals of
+degree one, and no simple three-edge path whose endpoints both have
+degree at least three.
+\end{theorem}
+
+\noindent We reduce from 3-SAT. The key challenge is that a contact forbidding
+one path from approaching another may also give a path a shortcut. We must
+prove that the contacts cannot serve as exits, without assuming an order
+of traversal. The diagram shows the intended routes, not an imposed routing.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(390,97)
+ \put(46,13){\color{mist}\rule{61pt}{77pt}}
+ \put(123,13){\color{mist}\rule{61pt}{77pt}}
+ \put(223,13){\color{mist}\rule{61pt}{77pt}}
+ \put(46,77){\makebox(61,10){\footnotesize $x_1$}}
+ \put(123,77){\makebox(61,10){\footnotesize $x_2$}}
+ \put(223,77){\makebox(61,10){\footnotesize $x_n$}}
+ \put(193,77){\makebox(22,10){\footnotesize $\cdots$}}
+ \linethickness{1.3pt}
+ \put(29,65){\color{redd}\line(1,0){276}}
+ \put(29,45){\color{redd}\line(1,0){276}}
+ \put(305,45){\color{redd}\line(0,1){20}}
+ \put(29,25){\color{bluu}\line(1,0){281}}
+ \put(310,17){\color{bluu}\framebox(52,16){\scriptsize clauses}}
+ \put(362,25){\color{bluu}\line(1,0){14}}
+ \put(7,59){\makebox(17,11){\color{redd}$r_1$}}
+ \put(7,39){\makebox(17,11){\color{redd}$r_2$}}
+ \put(7,19){\makebox(17,11){\color{bluu}$b$}}
+ \put(376,19){\makebox(13,11){\color{bluu}$t$}}
+ \put(310,49){\makebox(30,11){\color{redd}\footnotesize fold}}
+ \put(41,0){\makebox(247,10){\footnotesize one false literal sign per variable}}
+\end{picture}
+\end{center}
+
+\newpage
+\strip{CONSTRUCTION}
+\section{A folded backbone and a clause chain}
+
+Let the input have $n$ occurring variables, $m\ge1$ clauses of exactly three
+literal occurrences each, and an arbitrary fixed variable order. Distinguish
+all occurrences, including repetitions. A \emph{thread} joins two vertices by
+a path of four edges with three fresh degree-two interior vertices. All other
+edges will be called short. Objects are distinct unless identified explicitly.
+
+\head{Backbone.} The red terminal pair is $(r_1,r_2)$, the blue pair $(b,t)$.
+There are three entry and three exit junctions per variable. Thread $r_1,r_2,b$
+to the first three entry junctions, respectively. Thread consecutive variables'
+exits to entries of the same index. At the very end, thread exit 1 to exit 2
+(the fold) and exit 3 to the first clause entrance.
+
+A variable has consecutive columns, each with six rail vertices indexed
+by $(a,j)\in\{+,-\}\times\{1,2,3\}$. Thread corresponding vertices in
+successive columns. Thread entry $j$ to both first-column rails of index $j$,
+and both last-column rails of index $j$ to exit $j$.
+
+\head{Sections.} Each variable has a positive section followed by a negative
+one. In the section for sign $a$, use local names $S_j=(a,j)$ and
+$O_j=(-a,j)$. At the boundary the names swap, not the physical rails.
+For occurrences $e_1,\ldots,e_h$ of the given sign, in any fixed order, use
+\[
+ U=G_3\,G_1\,G_3\,G_2,\qquad
+ U\ (H_{e_1}\,U)\ \cdots\ (H_{e_h}\,U)\ G_3\,L,
+ \qquad L=\begin{cases}G_1 & (+),\\ \capgate & (-).\end{cases}
+\]
+For $h=0$ this means $U\,G_3\,L$. The column symbols prescribe exactly
+the following short edges:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l@{\qquad}l@{\qquad}l}
+\hline
+Column & Star center & Leaves\\
+\hline
+$G_i$ & $S_i$ & $O_1,O_2,O_3$\\
+$\capgate$ & $S_1$ & $O_1,O_3$ only\\
+$H_e$ & a new hub $h_e$ & $S_1,S_2,S_3$\\
+\hline
+\end{tabular}
+\end{center}
+
+\head{Clauses.} For each of a clause's three occurrences $e$, thread the
+clause entrance to the corresponding $h_e$, and $h_e$ to the clause exit.
+Thread consecutive clause exits to entrances, and the last exit to $t$.
+These are all the edges. In particular a hub is a single vertex shared by
+one occurrence column and one clause.
+
+\head{Size and exclusion.} There are $D=12n+15m$ columns,
+$6D+6n+5m+4$ non-interior vertices, $6(D+n)+3n+1+(m+1)+6m$ threads,
+and $3D-n$ short edges. This gives $321n+386m+10$ vertices and
+$359n+433m+8$ edges. The construction has polynomial bit cost. A star
+center has at most five incident edges, rail leaves and junctions have
+three, and clause entrances and exits have four. A simple three-edge path joining
+vertices of degree at least three could not enter a thread: reaching
+another non-interior vertex would take at least four edges. The remaining
+short edges form a star forest, which contains no such path. In particular
+there is no $H_3$, regardless of extra edges.
+
+\newpage
+\strip{LOCAL ARGUMENT}
+\section{The locking block}
+
+\head{The port rule.} Take any chordless solution. A vertex is red, blue
+or idle according to its path membership. Every used nonterminal vertex
+has exactly two used neighbors, both of its own color. A thread is either
+unused on all its internal vertices, or used in its entirety in one color:
+a used internal vertex forces both neighbors, and this propagates. Denote
+the thread signal by $0,\red,\blu$. An unused thread imposes no condition
+on its endpoints. Left and right indicate position only.
+
+At a gate, rails outside the star pass their signal unchanged. An unused
+center has both its own ports idle and all other rail signals pass unchanged.
+At a used center every used leaf has the same color as the center and uses
+exactly one longitudinal thread, since its other used neighbor is the center.
+Counting these leaf ports and the center's own used threads, the star thus
+has exactly two nonidle ports of one color. They may lie on the same side.
+At a hub use the two clause threads in place of the center's longitudinal
+threads. In particular, two differently colored leaf inputs force the center
+to be unused. At any junction or clause endpoint, an incident nonidle port forces
+that vertex to have its color and exactly one other incident port of that
+color, with the rest idle. These rules are consequences of local degrees;
+they do not assume that either path is monotone on the rails.
+
+\head{States.} At a cut, in the order $(S_1,S_2,S_3;O_1,O_2,O_3)$, write
+\[
+ \act=(\red,\red,\blu;0,0,0),\qquad
+ \ina=(0,0,0;\red,\red,\blu).
+\]
+A cut is \emph{ready} if $S_3=\blu$, one of $S_1,S_2$ carries red, and one
+further red signal lies on the other $S$ slot or on an $O$ slot, all other
+ports idle. Immediately before $G_3$ a ready cut must be $\act$: its blue
+center forbids every red $O$ input.
+
+\begin{lemma}[Inactive block]\label{inactive}
+If $O_2=\red$ and $O_3=\blu$ enter a copy of $U$, then all $S$ inputs
+and outputs of the block are idle and all $O$ signals pass unchanged.
+\end{lemma}
+\begin{proof}
+Both colors on the leaves force the first center idle, preserving the
+two colors. Induct through the remaining gates. Each $S$ rail encounters
+its own idle center somewhere in $U$ and otherwise passes unchanged.
+\end{proof}
+
+In particular an inactive block, with input $\ina$, outputs $\ina$.
+At $H_e$ the $O$ signals are unaffected. The preceding and following
+copies of $U$ force all its $S$ ports idle, so a used hub must join the
+two clause threads and no rail. The tail $G_3 L$ also preserves $\ina$;
+for $\capgate$ the two opposite colors are on $O_1,O_3$.
+
+\begin{lemma}[Active pair]\label{active}
+If $\act$ enters $G_3G_i$ with $i=1$ or $2$ and both gates full,
+the output is ready. A hub immediately thereafter is unused.
+\end{lemma}
+\begin{proof}
+Both red rails pass through $G_3$. The red center at $G_i$ forbids blue
+on every $O$ input. Hence the blue center at $G_3$ must continue along
+$S_3$. Now $G_i$ has exactly one red star input. It must output one red
+on $S_i$ or some $O$ slot; the other two $S$ signals persist.
+A hub at this cut sees both colors and is blocked.
+\end{proof}
+
+\noindent It follows by induction that a section starting in $\act$ blocks
+all its hubs: each ready cut passes unchanged through a subsequent blocked
+hub, and the following $G_3$ forces the cut back to $\act$.
+
+\newpage
+\strip{GLOBAL ARGUMENT}
+\section{Why the fold stays closed until the end}
+
+\begin{lemma}[One variable]\label{row}
+Suppose the three threads arriving at the entry junctions carry
+$(\red,\red,\blu)$. Then the exit junctions send these same colors onward.
+One sign section blocks all its hubs, and in the other any used hub
+transmits between clause threads only.
+\end{lemma}
+\begin{proof}
+Each entry sends its incoming color onto exactly one of its two signed
+rails. Consider the first positive block $U$.
+If $S_3=\blu$, the first $G_3$ forces both red inputs to be $S$, so the
+block starts in $\act$. If $O_3=\blu$ and either red is $O$, two differently
+colored $O$ inputs persist through every full gate. The proof of
+Lemma~\ref{inactive} forces all $S$ inputs idle, giving $\ina$.
+
+The remaining case has $O_3=\blu$ and both red inputs on $S$. The next
+$G_1$ necessarily has a red center and forbids blue on every $O$ rail.
+The first $G_3$ must therefore be used, routing its unique blue input
+from $O_3$ to $S_3$. No extra signal is possible by the port rule. The
+input of $G_1$ is now $\act$, giving the same ready output as in
+Lemma~\ref{active}. Thus this case also blocks every positive hub.
+
+If the positive section is inactive, it ends in $\ina$, so the negative
+section starts in $\act$ after the names swap. Otherwise the last positive
+pair $G_3G_1$ outputs $S_2=\red$, $S_3=\blu$ and a further red signal on
+$S_1$ or some $O$ slot. The first negative $U$ sees $O_2=\red$, $O_3=\blu$.
+By Lemma~\ref{inactive} no new $S$ input is possible. The further red
+therefore stayed on old $S_1$, giving $\ina$ on the negative side.
+
+If the negative section is inactive, $\ina$ reaches its exits. Otherwise
+its last $G_3$ starts in $\act$ and passes $S_1,S_2$ as red. Blue cannot
+switch onto $O_1$ or $O_3$ because the center of $\capgate$ is red. Nor
+can it switch onto $O_2$: this would bring blue $O_2$ and red $S_2$ to the
+same exit junction. Thus blue stays on $S_3$. The last red center can
+output only on $S_1,O_1$ or $O_3$; the last choice conflicts with blue
+at junction 3. The missing spoke to $O_2$ prevents closing the two red
+arms at junction 2. Each exit now has exactly one input, forcing the
+remaining thread in its color, as claimed.
+\end{proof}
+
+\par\medskip\noindent\textit{Proof of Theorem~\ref{main}.}\enspace For a satisfying assignment choose each variable's false literal
+sign for all three strands. Red follows index 1, crosses the fold and
+returns on index 2. Blue follows index 3 and chooses a true occurrence
+hub in each clause. Only one side of any gate is in use; no chosen hub
+has a used rail neighbor. The two paths are disjoint and anticomplete.
+
+Conversely, the three source terminals force the premise of
+Lemma~\ref{row} at the first entry. Iteration forces the fold and a blue
+thread into the first clause. No hub transfers between a clause and a
+rail. At each entrance blue must use exactly one hub and hence the
+corresponding exit and the next connecting thread. Set the inactive sign
+of each variable true. Every chosen hub has that sign, so every clause is
+satisfied. Checking a path certificate is polynomial. Disjoint four-edge paths
+with prescribed endpoints extend the result to larger fixed $k$.
+\hfill$\square$
+
+\newpage
+\strip{SCOPE AND REPRODUCIBILITY}
+\section{Checks and boundaries}
+
+\begin{corollary}\label{stretch}
+For fixed integers $g\ge3$ and $\ell\ge3$, the same hardness holds
+on bipartite graphs of girth at least $g$ simultaneously excluding
+$H_3,\ldots,H_\ell$ as ordinary subgraphs.
+\end{corollary}
+\begin{proof}
+Two-color the short-edge forest, including isolated sites, independently
+of path membership. Choose each thread length to be $D$ or $D+1$,
+where $D=\max\{4,g,\ell+1\}$, using even length for endpoints of the same
+color and odd length otherwise. This extends the two-coloring. Every
+cycle uses a whole thread, and any simple path between branch vertices
+with three to $\ell$ edges would have to use just the forest. The port
+argument is unchanged.
+\end{proof}
+
+This is a stretch observation, not a subcubic theorem. The reduction
+uses degree five. Nor does it purport to solve a version forbidding an
+induced minor in place of an ordinary subgraph.
+
+\head{Formal scope.} The accompanying Lean 4.33.1 sources prove the local
+thread and degree-to-star implications, the exclusion criterion for
+layered graphs, and the equivalence
+\[
+ \texttt{H3.Plan}\,C\ \longleftrightarrow\ \texttt{H3.Sat}\,C
+\]
+for arbitrary lists $C$ of three-literal clauses. The same indexed ports
+are read at the clause junctions and in the variable sections. Lean and the executable use last-occurrence order on variables and clause/slot order on occurrences. The formal
+star rule is slightly relaxed: it does not even forbid counting two ports
+of the same leaf in the used-center case. The soundness proof tolerates
+this relaxation. Canonical satisfying routes use no such shortcut.
+
+The graph construction and its assembly from local incidences, the
+explicit path realization, the polynomial-time accounting and the
+complexity-theoretic conclusion are given in the paper. This is not a
+machine formalization of polynomial-time many-one reductions or of an
+entire graph compiler. The verifier checks all 88 named theorems against
+the standard Lean axiom set.
+
+\head{Independent finite tests.} A graph-level SAT encoding uses only
+the expanded adjacency lists and the two terminal pairs. For each color,
+its two terminals have degree one, and each other used vertex has degree
+two; colors are disjoint and mutually anticomplete. Any detached cycles
+can be deleted. The resulting decision agreed with direct formula truth
+tables in all 239 test cases, including 15 negative cases. A separate
+fixed-point check computes local transitions on all $3^6$ cut states
+and arbitrary finite occurrence counts. Finite tests do not replace the
+proof.
+
+\head{Disclosure.} AI assistance was used in developing the construction,
+writing and reviewing the proof, and carrying out the formal and
+computational checks. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{dag} B. Martin, D. Paulusma, M. Siggers and S. Smith.
+Problem 4.7 in \emph{Solving Problems on Graphs: From Structure to
+Algorithms}, Dagstuhl Reports 15(1), 118, 2025.
+\href{https://doi.org/10.4230/DagRep.15.1.105}{doi:10.4230/DagRep.15.1.105}.
+\bibitem{isaac} V. Lozin, B. Martin, S. Pandey, D. Paulusma, M. Siggers,
+S. Smith and E. J. van Leeuwen. Complexity Framework for Forbidden
+Subgraphs II: Edge Subdivision and the \textquotedblleft H\textquotedblright-Graphs.
+\emph{ISAAC 2024}, LIPIcs 322, 47:1--47:18.
+\href{https://doi.org/10.4230/LIPIcs.ISAAC.2024.47}{doi:10.4230/LIPIcs.ISAAC.2024.47}. Full version: \href{https://arxiv.org/abs/2211.14214}{arXiv:2211.14214}.
+\end{thebibliography}
+\end{document}

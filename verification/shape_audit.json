@@ -1,0 +1,18 @@
+{
+  "reordered": {
+    "edges": 203264,
+    "graphs": 64,
+    "sites": 44544,
+    "star_edges": 20480,
+    "threads": 45696,
+    "vertices": 181632
+  },
+  "standard": {
+    "edges": 435879,
+    "graphs": 239,
+    "sites": 95789,
+    "star_edges": 43955,
+    "threads": 97981,
+    "vertices": 389732
+  }
+}

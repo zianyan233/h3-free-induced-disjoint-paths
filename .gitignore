@@ -1,0 +1,9 @@
+lean/.lake/
+lean/lake-manifest.json
+*.olean
+*.ilean
+**/__pycache__/
+*.aux
+*.out
+*.toc
+shape-run.json

@@ -1,0 +1,50 @@
+{
+  "accepted_initial_vectors": [
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      1,
+      1,
+      2,
+      0,
+      0,
+      0
+    ]
+  ],
+  "accepting_output_vectors": [
+    [
+      1,
+      1,
+      2
+    ]
+  ],
+  "all_finite_hub_counts_signatures": 16,
+  "cut_states": 729,
+  "entry_choices": 8,
+  "mixed_O_states": 324,
+  "physical_star_patterns": {
+    "2": 35,
+    "3": 77
+  },
+  "uncapped_wrong_local_outputs": [
+    [
+      0,
+      0,
+      2
+    ]
+  ]
+}

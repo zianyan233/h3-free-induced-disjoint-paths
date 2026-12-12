@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or its verification material, please cite the preprint."
+type: software
+title: "Two induced disjoint paths without an H3 subgraph"
+authors:
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+repository-code: "https://github.com/zianyan233/h3-free-induced-disjoint-paths"
+url: "https://github.com/zianyan233/h3-free-induced-disjoint-paths/blob/main/paper/main.pdf"
+license: MIT
+keywords:
+  - induced disjoint paths
+  - forbidden subgraphs
+  - NP-completeness
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Two induced disjoint paths without an H3 subgraph"
+  authors:
+    - family-names: "Wang"
+      given-names: "Yuanhongde"
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  url: "https://github.com/zianyan233/h3-free-induced-disjoint-paths/blob/main/paper/main.pdf"

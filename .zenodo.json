@@ -1,0 +1,14 @@
+{
+  "title": "Two Induced Disjoint Paths without an H₃ Subgraph",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>We prove NP-completeness for each fixed k≥2 for Induced Disjoint Paths when H₃ is forbidden as an ordinary subgraph. The construction has maximum degree five and uses degree-one terminals. For k=1 the problem is ordinary connectivity.</p><p>Seven Lean 4.33.1 modules check the gadget reasoning and local reductions. The manuscript gives the global complexity argument; independent exact checks cover the finite gadget conditions.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "version": "1.0.0"
+}

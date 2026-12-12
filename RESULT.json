@@ -1,0 +1,42 @@
+{
+  "status": "SOLVED",
+  "headline": "For every fixed k >= 2, k-Induced Disjoint Paths is NP-complete on graphs with no H3 as an ordinary subgraph.",
+  "problem": "Dagstuhl Seminar 25041, section 4.7, p. 118; ISAAC 2024 Paper 47, Open Problem 2",
+  "theorems": [
+    "The two-pair reduction has maximum degree at most five, terminals of degree one, and no simple three-edge path between branch vertices.",
+    "One pair is ordinary connectivity. Further fixed pairs can be added as isolated components.",
+    "For fixed g and ell at least three, stretching the threads gives bipartiteness, girth at least g and simultaneous exclusion of H3 through H_ell."
+  ],
+  "paper": "paper/main.pdf",
+  "lean_files": [
+    "lean/H3Ports.lean",
+    "lean/H3Shape.lean",
+    "lean/H3Lock.lean",
+    "lean/H3Tail.lean",
+    "lean/H3Variable.lean",
+    "lean/H3Rows.lean",
+    "lean/H3Check.lean",
+    "verification/Test.lean"
+  ],
+  "lean_scope": "H3.reduction : Plan clauses ↔ Sat clauses, local physical degree implications, and Layered.no_H3. Graph assembly and complexity claims are proved in the paper, not in a formal machine model.",
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "named_theorems": 88,
+  "verify_cmd": "python3 -B verify.py",
+  "supplement_cmd": "python3 -B verification/shape_audit.py > shape-run.json && cmp shape-run.json verification/shape_audit.json",
+  "verification_log": "verification/clean.log",
+  "exact_tests": {
+    "expanded_graphs": 239,
+    "positive": 224,
+    "negative": 15,
+    "witnesses": 566,
+    "cut_states": 729,
+    "structural_instances": 303
+  },
+  "review": "AI-assisted research preprint; not externally peer reviewed. No priority claim."
+}
